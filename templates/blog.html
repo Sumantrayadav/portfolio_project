@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Blog | Sumantra Yadav{% endblock %}
+
+{% block content %}
+
+<section class="page-section blog-section">
+    <div class="container">
+
+        <header class="section-header">
+            <h1>Technical Insights</h1>
+            <p>Articles on backend engineering, AI systems, and scalable architecture.</p>
+        </header>
+
+        <div class="blog-list">
+
+            {% if posts %}
+                {% for post in posts %}
+                    <article class="blog-card">
+
+                        <header>
+                            <h3>
+                                <a href="{% url 'blog_detail' post.slug %}">
+                                    {{ post.title }}
+                                </a>
+                            </h3>
+                            <small>
+                                {{ post.created_at|date:"F d, Y" }}
+                            </small>
+                        </header>
+
+                        {% if post.summary %}
+                            <p>{{ post.summary }}</p>
+                        {% endif %}
+
+                        <a href="{% url 'blog_detail' post.slug %}">
+                            Read More →
+                        </a>
+
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>No blog posts published yet.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

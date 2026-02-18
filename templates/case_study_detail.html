@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Case Study | {{ case_study.project.title }}{% endblock %}
+
+{% block content %}
+
+<section class="page-section case-study-detail-section">
+    <div class="container">
+
+        <article>
+
+            <header>
+                <h1>{{ case_study.project.title }}</h1>
+            </header>
+
+            <div class="case-section">
+                <h2>Problem</h2>
+                <p>{{ case_study.problem|linebreaks }}</p>
+            </div>
+
+            <div class="case-section">
+                <h2>Solution</h2>
+                <p>{{ case_study.solution|linebreaks }}</p>
+            </div>
+
+            {% if case_study.architecture %}
+            <div class="case-section">
+                <h2>Architecture</h2>
+                <p>{{ case_study.architecture|linebreaks }}</p>
+            </div>
+            {% endif %}
+
+            {% if case_study.performance_metrics %}
+            <div class="case-section">
+                <h2>Performance Metrics</h2>
+                <p>{{ case_study.performance_metrics }}</p>
+            </div>
+            {% endif %}
+
+            <div class="case-section">
+                <h2>Outcome</h2>
+                <p>{{ case_study.outcome|linebreaks }}</p>
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Case Studies | Sumantra Yadav{% endblock %}
+
+{% block content %}
+
+<section class="page-section case-studies-section">
+    <div class="container">
+
+        <header class="section-header">
+            <h1>Case Studies</h1>
+            <p>In-depth technical breakdowns of real-world backend and AI systems.</p>
+        </header>
+
+        <div class="case-studies-list">
+
+            {% if case_studies %}
+                {% for study in case_studies %}
+                    <article class="case-study-card">
+
+                        <h3>
+                            <a href="{% url 'case_study_detail' study.id %}">
+                                {{ study.project.title }}
+                            </a>
+                        </h3>
+
+                        <p>{{ study.problem|truncatewords:20 }}</p>
+
+                        <a href="{% url 'case_study_detail' study.id %}">
+                            Read Full Case Study →
+                        </a>
+
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>No case studies available yet.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

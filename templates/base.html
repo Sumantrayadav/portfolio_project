@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Sumantra Yadav | AI Engineer & Backend Architect
+        {% endblock %}
+    </title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Sumantra Yadav - AI Engineer, Backend Developer, Cybersecurity Specialist building scalable AI-driven systems.">
+    <meta name="author" content="Sumantra Yadav">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header>
+        <div class="container">
+
+            <div class="logo">
+                <a href="{% url 'home' %}">Sumantra</a>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'projects' %}">Projects</a></li>
+                    <li><a href="{% url 'blog' %}">Blog</a></li>
+                    <li>
+                        <a href="{% url 'contact' %}" class="primary-btn">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <p>© {% now "Y" %} Sumantra Yadav. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- ================= GLOBAL SCRIPTS ================= -->
+
+    <script>
+    // Counter Animation (Safe Version)
+    document.addEventListener("DOMContentLoaded", function () {
+        const counters = document.querySelectorAll('.counter');
+
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const increment = target / 60;
+
+            const updateCount = () => {
+                const count = +counter.innerText;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCount, 20);
+                } else {
+                    counter.innerText = target + "+";
+                }
+            };
+
+            updateCount();
+        });
+    });
+    </script>
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

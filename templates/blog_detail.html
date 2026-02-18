@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | Blog{% endblock %}
+
+{% block content %}
+
+<section class="page-section blog-detail-section">
+    <div class="container">
+
+        <article class="blog-article">
+
+            <header class="article-header">
+                <h1>{{ post.title }}</h1>
+                <small>
+                    Published on {{ post.created_at|date:"F d, Y" }}
+                </small>
+            </header>
+
+            {% if post.featured_image %}
+                <figure class="article-image">
+                    <img src="{{ post.featured_image.url }}" 
+                         alt="{{ post.title }}">
+                </figure>
+            {% endif %}
+
+            <div class="blog-content">
+                {% if post.content %}
+                    {{ post.content|linebreaks }}
+                {% else %}
+                    <p>No content available.</p>
+                {% endif %}
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="section section-dark">
+    <div class="container">
+
+        <h2 class="section-title text-center">Selected Projects</h2>
+
+        <div class="project-grid">
+
+            <!-- Online Job Portal -->
+            <div class="modern-project-card">
+                <div class="project-image">
+                    <img src="{% static 'images/project-placeholder.jpg' %}" alt="Online Job Portal">
+                </div>
+
+                <div class="project-content">
+                    <h3>Online Job Portal</h3>
+                    <p>Full-stack Django job recruitment platform with authentication, job posting and role-based dashboards.</p>
+
+                    <div class="project-buttons">
+                        <a href="https://github.com/Sumantrayadav/OnlineJobPortal" target="_blank" class="btn-outline">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MySchool -->
+            <div class="modern-project-card">
+                <div class="project-image">
+                    <img src="{% static 'images/project-placeholder.jpg' %}" alt="MySchool">
+                </div>
+
+                <div class="project-content">
+                    <h3>MySchool Management System</h3>
+                    <p>School management system with student records, attendance tracking, and admin control panel.</p>
+
+                    <div class="project-buttons">
+                        <a href="https://github.com/Sumantrayadav/myschool" target="_blank" class="btn-outline">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Currency Converter -->
+            <div class="modern-project-card">
+                <div class="project-image">
+                    <img src="{% static 'images/project-placeholder.jpg' %}" alt="Currency Converter">
+                </div>
+
+                <div class="project-content">
+                    <h3>Currency Converter</h3>
+                    <p>Real-time currency conversion app with API integration and dynamic exchange rate updates.</p>
+
+                    <div class="project-buttons">
+                        <a href="https://github.com/Sumantrayadav/Currency-Converter-1" target="_blank" class="btn-outline">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Website -->
+            <div class="modern-project-card">
+                <div class="project-image">
+                    <img src="{% static 'images/project-placeholder.jpg' %}" alt="Portfolio Website">
+                </div>
+
+                <div class="project-content">
+                    <h3>Personal Portfolio Website</h3>
+                    <p>Professional Django-based portfolio with blog, project showcase and admin management.</p>
+
+                    <div class="project-buttons">
+                        <a href="https://github.com/Sumantrayadav/Sumantrayadav" target="_blank" class="btn-outline">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
